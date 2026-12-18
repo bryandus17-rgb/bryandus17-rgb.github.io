@@ -313,6 +313,17 @@
     .t1 img,.t3 img{padding:4% 8%}
     .p-tile .tag{bottom:22px}
   }
+
+  /* GRAFO DE HABILIDADES */
+  .grafo{position:relative;height:600px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(92,200,255,.07),transparent 70%),#0a1120}
+  .grafo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  .grafo canvas.drag{cursor:grabbing}
+  .g-ley{position:absolute;left:14px;bottom:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:.66rem;color:var(--muted);pointer-events:none}
+  .g-ley i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .g-a{background:var(--accent)}.g-h{background:var(--cyan)}.g-p{border:2px solid #e6edf3}
+  .g-tip{position:absolute;right:14px;top:12px;font-size:.66rem;color:var(--muted);pointer-events:none;text-align:right;max-width:60%}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:900px){.grafo{height:520px}}
   /* ROBÓTICA */
   .rob{display:grid;grid-template-columns:1.6fr .7fr;gap:18px;margin-top:8px}
   .rob-v{margin:0;position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0e1829}
@@ -482,18 +493,18 @@
       <div class="mono">07 — Habilidades</div>
       <h2>Lo que sé hacer</h2>
     </div>
-    <div class="maq-wrap reveal">
-  <div class="hero-3d" id="hero3d">
-    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-    <div class="mono tag" id="heroTag">Crea aquí lo que tu mente pueda imaginar</div>
-  </div>
+    <div class="grafo reveal" id="grafo">
+      <canvas aria-label="Mapa de habilidades conectadas"></canvas>
+      <div class="g-ley mono"><span><i class="g-a"></i>Áreas</span><span><i class="g-h"></i>Herramientas</span><span><i class="g-p"></i>Proyectos · clic para ver</span></div>
+      <div class="g-tip mono" id="gTip">Pasa el mouse o toca un nodo · arrástralo</div>
     </div>
-    <div class="skills">
-      <div class="skill reveal"><div class="ico">📐</div><h4>Diseño CAD</h4><ul><li>Inventor · Fusion 360 · AutoCAD</li><li>Planos y vistas explosionadas</li><li>Análisis por elementos finitos</li></ul></div>
-      <div class="skill reveal"><div class="ico">🖨️</div><h4>Impresión 3D</h4><ul><li>PLA+, PETG, ABS y TPU</li><li>Multicolor con doble boquilla</li><li>Insertos roscados en piezas</li><li>Armado y mantenimiento de impresoras</li></ul></div>
-      <div class="skill reveal"><div class="ico">⚡</div><h4>Electrónica</h4><ul><li>Equipos de potencia (UPS, inversores)</li><li>Soldadura de PCB</li><li>Proteus y medición eléctrica</li></ul></div>
-      <div class="skill reveal"><div class="ico">🤖</div><h4>Automatización</h4><ul><li>ESP32 (C++) · Python</li><li>Motores paso a paso y DC</li><li>PLC, neumática y SCADA</li></ul></div>
-    </div>
+    <ul class="sr-only">
+      <li>Diseño CAD: Inventor, Fusion 360, AutoCAD, planos, vistas explosionadas, análisis por elementos finitos</li>
+      <li>Impresión 3D: PLA+, PETG, ABS, TPU, multicolor, insertos roscados, armado y mantenimiento de impresoras</li>
+      <li>Electrónica: equipos de potencia, soldadura de PCB, Proteus, medición eléctrica</li>
+      <li>Automatización y robótica: ESP32, Python, motores paso a paso y DC, PLC, neumática, SCADA, robot KUKA</li>
+    </ul>
+
   </div>
 </section>
 
@@ -510,6 +521,14 @@
         <a href="https://wa.me/51945244978?text=Hola%20Bryan%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">WhatsApp <small>+51 945 244 978</small></a>
       </div>
     </div>
+    <div class="maq-wrap reveal" style="margin-top:28px">
+  <div class="hero-3d" id="hero3d">
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="mono tag" id="heroTag">Crea aquí lo que tu mente pueda imaginar</div>
+  </div>
+    </div>
+
+  </div>
   </div>
 </section>
 
@@ -881,6 +900,61 @@ function maquina() {
   const base = new THREE.Mesh(new THREE.BoxGeometry(9.6, .22, 3.4), mat(0x1b2535, { metalness: .3, roughness: .7 }));
   holder(edges(base, C.cyan, .25), V(-.4, -3.05, -.4), [0, -2.5, 0]);
 
+  // Soportes impresos en 3D (PLA beige) con insertos roscados de bronce, perfiles 2020 y electrónica
+  const pla = mat(0xe4d3a6, { metalness: .04, roughness: .72 }), plaN = mat(C.accent, { metalness: .05, roughness: .6 });
+  const brass = mat(0xc9a24a, { metalness: .85, roughness: .28 }), alu = mat(0xb9c3cf, { metalness: .7, roughness: .35 });
+  const yb = -2.94;
+  const caja = (w, h, d, mt = pla) => edges(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mt), 0x6b5a38, .35);
+  const cil = (r, h, mt, seg = 24) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), mt);
+  const inserto = (g, x, y, z) => { const c = cil(.075, .05, brass, 14); c.position.set(x, y, z); g.add(c); const h = cil(.035, .052, black, 10); h.position.set(x, y + .005, z); g.add(h); };
+  const torre = (x, yTop, z, ancho = .62) => {          // soporte de eje con pie, nervios e insertos
+    const g = new THREE.Group(), alto = yTop - yb;
+    const placa = caja(ancho, alto, .26); placa.position.set(0, alto / 2, 0); g.add(placa);
+    const boss = cil(.3, .34, pla, 28); boss.rotation.x = Math.PI / 2; boss.position.set(0, alto, 0); g.add(edges(boss, 0x6b5a38, .35));
+    const pie = caja(ancho * 2.3, .14, 1.0); pie.position.set(0, .07, .18); g.add(pie);
+    [-1, 1].forEach(sx => { const n = caja(.09, .5, .5); n.position.set(sx * ancho * .32, .32, .32); n.rotation.x = -.62; g.add(n); inserto(g, sx * ancho * .88, .15, .45); });
+    const ejeT = cil(.075, 1.6, steel, 14); ejeT.rotation.x = Math.PI / 2; ejeT.position.set(0, alto, .7); g.add(ejeT);
+    return holder(g, V(x, yb, z), [0, -1.8, -2]);
+  };
+  torre(P1.x, P1.y, -1.05); torre(P2.x, P2.y, -1.05);
+  // cuna del dinamo
+  const cuna = new THREE.Group(); { const alto = P3.y - yb;
+    const pl = caja(.7, alto, .26); pl.position.set(0, alto / 2, 0); cuna.add(pl);
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(.5, .08, 10, 32, Math.PI * 1.25), pla); aro.position.set(0, alto, .5); aro.rotation.z = -Math.PI * .125 - Math.PI / 2 + Math.PI; cuna.add(aro);
+    const pie = caja(1.5, .14, 1.0); pie.position.set(0, .07, .2); cuna.add(pie); inserto(cuna, -.55, .15, .45); inserto(cuna, .55, .15, .45); }
+  holder(cuna, V(P3.x, yb, -1.5), [-1.5, -2, -2]);
+  // soporte del motor (tipo sujetador JGA25) con abrazaderas
+  const smot = new THREE.Group(); { const hh = A.y - .55 - yb;
+    const blq = caja(1.45, hh, 1.55); blq.position.set(0, hh / 2, -1.35); smot.add(blq);
+    [-1.85, -.85].forEach(z => { const ab = new THREE.Mesh(new THREE.TorusGeometry(.66, .085, 10, 32, Math.PI), plaN); ab.position.set(0, hh + .55, z); smot.add(edges(ab, 0x7a3a0a, .4)); });
+    [-.6, .6].forEach(x => inserto(smot, x, hh + .002, -.65)); }
+  holder(smot, V(A.x, yb, 0), [-2.5, -2, 0]);
+  // columna del pistón: perfil 2020 + brazos impresos
+  const colX = P2.x + 1.35, colZ = .32;
+  const perfil = new THREE.Group(); { const L = 3.25 - yb;
+    const pf = caja(.34, L, .34, alu); pf.position.set(0, L / 2, 0); perfil.add(pf);
+    [[.18, 0], [-.18, 0], [0, .18], [0, -.18]].forEach(([x, z]) => { const r = caja(x ? .02 : .14, L, z ? .02 : .14, dark); r.position.set(x, L / 2, z); perfil.add(r); });
+    const pie = caja(.9, .16, .9); pie.position.set(0, .08, 0); perfil.add(pie); }
+  holder(perfil, V(colX, yb, colZ), [3, 0, 0]);
+  const brazoT = caja(colX - P2.x + .2, .18, .5); holder(brazoT, V((colX + P2.x) / 2 + .1, 3.05 + .17, colZ), [2.5, 2.5, 0]);
+  const abr = new THREE.Group(); { const ring = new THREE.Mesh(new THREE.TorusGeometry(.42, .08, 10, 32), plaN); ring.rotation.x = Math.PI / 2; abr.add(edges(ring, 0x7a3a0a, .4));
+    const br = caja(colX - P2.x - .45, .16, .3); br.position.set((colX - P2.x) / 2 + .2, 0, 0); abr.add(br); }
+  holder(abr, V(P2.x, 2.25, colZ), [3, 1.5, 1]);
+  // pie impreso del poste del foco
+  const pieF = new THREE.Group(); { const d = cil(.42, .16, pla, 6); d.position.y = .08; pieF.add(edges(d, 0x6b5a38, .35));
+    for (let i = 0; i < 3; i++) { const n = caja(.07, .38, .32); const a = i * Math.PI * 2 / 3; n.position.set(Math.cos(a) * .16, .3, Math.sin(a) * .16); n.rotation.y = -a; pieF.add(n); }
+    inserto(pieF, .28, .165, 0); inserto(pieF, -.14, .165, .24); }
+  holder(pieF, V(-4.5, yb, 0), [-2, -2, 1]);
+  // tarjeta ESP32 sobre la base
+  const esp = new THREE.Group(); { const pcb = caja(1.25, .06, .62, mat(0x1d5c3a, { metalness: .2, roughness: .6 })); esp.add(pcb);
+    const chip = caja(.48, .08, .42, mat(0xaeb7c2, { metalness: .8, roughness: .3 })); chip.position.set(.25, .07, 0); esp.add(chip);
+    for (let i = 0; i < 9; i++) { [-.27, .27].forEach(z => { const p = caja(.06, .14, .06, black); p.position.set(-.52 + i * .12, .1, z); esp.add(p); }); }
+    const led = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), new THREE.MeshStandardMaterial({ color: 0x46ff9b, emissive: 0x2bff88, emissiveIntensity: 1.2 })); led.position.set(-.45, .06, .18); esp.add(led);
+    const bornera = caja(.3, .2, .62, mat(0x2a7fd0, { metalness: .2, roughness: .5 })); bornera.position.set(-.82, .1, 0); esp.add(bornera); }
+  holder(esp, V(1.0, yb + .06, .75), [1, -1.5, 2.5]);
+  const cableE = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.15, yb + .12, .75), V(-.8, yb + .08, .9), V(-2.2, yb + .1, .4), V(A.x + .2, A.y - .45, -.4)]), 40, .03, 6), mat(0xc0392b));
+  holder(cableE, V(0, 0, 0), [0, -1.5, 2]);
+
   // Engranaje grande + catarina trasera (giran juntos)
   const g1 = new THREE.Group(); g1.add(makeGear(z1, m, .35, C.steel));
   const cat2 = edges(new THREE.Mesh(gearGeometry(18, .066, .12, .12), dark), C.cyan, .3); cat2.position.z = zc; g1.add(cat2);
@@ -897,8 +971,7 @@ function maquina() {
   const banda = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .25, 32), mat(C.accent)); banda.rotation.x = Math.PI / 2; banda.position.z = -1.1;
   const tapa = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .15, 24), dark); tapa.rotation.x = Math.PI / 2; tapa.position.z = -.55;
   const eje = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .5, 12), steel); eje.rotation.x = Math.PI / 2; eje.position.z = -.4;
-  const pata = new THREE.Mesh(new THREE.BoxGeometry(1.1, .55, 1.3), dark); pata.position.set(0, -.6, -1.35);
-  [cuerpo, banda, tapa, eje, pata].forEach(o => motor.add(edges(o, C.cyan, .25)));
+  [cuerpo, banda, tapa, eje].forEach(o => motor.add(edges(o, C.cyan, .25)));
   const cat1 = edges(new THREE.Mesh(gearGeometry(10, .066, .12, .05), dark), C.cyan, .3); cat1.position.z = zc; motor.add(cat1);
   holder(motor, A, [-2.5, -.5, -1]);
 
@@ -1019,7 +1092,7 @@ heroTag.textContent = IDLE_TXT;
 const hero = new Viewer(heroEl, { speed: .3, tilt: [-.08, .7, 0], fit: 1.0 });
 const maq = maquina(); maq.st.a = 1; maq.update(); hero.set(maq); maq.st.a = 0; maq.update();
 maq.st.onLight = sp => { heroEl.style.boxShadow = sp > .01 ? `0 0 ${60 * sp}px rgba(255,180,80,${.35 * sp}), inset 0 0 ${80 * sp}px rgba(255,170,60,${.12 * sp})` : ''; };
-const armar = on => { maq.st.target = on ? 1 : 0; heroTag.textContent = on ? 'Motor → cadena → engranajes → pistón y dinamo → ¡luz!' : IDLE_TXT; heroTag.style.color = on ? 'var(--accent)' : ''; };
+const armar = on => { maq.st.target = on ? 1 : 0; heroTag.textContent = on ? 'ESP32 → motor → cadena → engranajes → pistón y dinamo → ¡luz!' : IDLE_TXT; heroTag.style.color = on ? 'var(--accent)' : ''; };
 if (matchMedia('(hover:hover)').matches) { heroEl.addEventListener('pointerenter', () => armar(true)); heroEl.addEventListener('pointerleave', () => armar(false)); }
 else heroEl.addEventListener('click', () => armar(!maq.st.target));
 if (reduced) armar(true);
@@ -1279,6 +1352,85 @@ let t = 0;
   <div class="cap"></div>
 </div>
 <script>
+
+/* ---------- Grafo de habilidades (estilo mapa de notas) ---------- */
+(() => {
+  const box = document.getElementById('grafo'); if (!box) return;
+  const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), tip = document.getElementById('gTip');
+  const A = 'a', H = 'h', P = 'p';
+  const N = [
+    ['cad','Diseño CAD',A],['imp','Impresión 3D',A],['ele','Electrónica',A],['aut','Automatización',A],['rob','Robótica',A],['ana','Análisis',A],
+    ['inv','Inventor',H],['fus','Fusion 360',H],['acad','AutoCAD',H],['pla','Planos',H],['exp','Vistas explosionadas',H],['mef','Elementos finitos',H],['fs','Factor de seguridad',H],
+    ['plap','PLA+',H],['petg','PETG',H],['abs','ABS',H],['tpu','TPU',H],['mul','Multicolor',H],['ins','Insertos roscados',H],['mant','Mantenimiento de impresoras',H],['bam','Bambu Studio',H],
+    ['ups','UPS e inversores',H],['pcb','Soldadura de PCB',H],['prot','Proteus',H],['med','Medición eléctrica',H],
+    ['esp','ESP32 (C++)',H],['py','Python',H],['mat','MATLAB',H],['pap','Motores paso a paso',H],['dc','Motores DC',H],['sen','Sensores',H],['plc','PLC',H],['neu','Neumática',H],['sca','SCADA',H],['kuka','Robot KUKA',H],
+    ['pBar','Máquina de secado de barbotina',P,'#ensamble'],['pRob','Celda de soldadura de baterías',P,'#robotica'],['pEmp','Piezas para empresa y colegio',P,'#aplicados'],['pImp','Impresiones funcionales',P,'#impresion'],
+  ];
+  const E = 'cad-inv cad-fus cad-acad cad-pla cad-exp cad-mef ana-mef ana-fs ana-py ana-mat inv-pla inv-exp inv-mef fus-imp ' +
+    'imp-plap imp-petg imp-abs imp-tpu imp-mul imp-ins imp-mant imp-bam ins-cad fs-imp mant-ele ' +
+    'ele-ups ele-pcb ele-prot ele-med esp-ele aut-esp aut-py aut-plc aut-neu aut-sca aut-sen aut-pap aut-dc rob-kuka rob-sen rob-pap rob-aut rob-esp sca-plc neu-plc py-mef ' +
+    'pBar-inv pBar-pap pBar-dc pBar-esp pBar-mef pBar-exp pBar-imp pRob-kuka pRob-fus pRob-rob pRob-imp pRob-ins pEmp-fus pEmp-mul pEmp-ins pEmp-pla pImp-abs pImp-petg pImp-mul pImp-bam';
+  const idx = {}; const nodes = N.map(([id, t, k, href], i) => (idx[id] = i, { id, t, k, href, x: 0, y: 0, vx: 0, vy: 0, nb: new Set() }));
+  const links = E.split(' ').map(s => s.split('-')).map(([a, b]) => [idx[a], idx[b]]).filter(([a, b]) => a != null && b != null);
+  links.forEach(([a, b]) => { nodes[a].nb.add(b); nodes[b].nb.add(a); });
+  const R = n => n.k === A ? 11 : n.k === P ? 9 : 4.5 + Math.min(3, n.nb.size * .5);
+  let W = 0, Hh = 0, dpr = 1;
+  const size = () => { const r = box.getBoundingClientRect(); W = r.width; Hh = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = Hh * dpr; };
+  size(); new ResizeObserver(() => size()).observe(box);
+  function seed() { nodes.forEach((n, i) => { const a = i / nodes.length * Math.PI * 2 * 3.7, r = (n.k === A ? .18 : n.k === P ? .3 : .38) * Math.min(W, Hh);
+    n.x = W / 2 + Math.cos(a) * r + (Math.random() - .5) * 20; n.y = Hh / 2 + Math.sin(a) * r + (Math.random() - .5) * 20; }); }
+  seed();
+  let hover = -1, drag = -1, alpha = 1, visible = false, t0 = performance.now();
+  const step = () => {
+    const cxm = W / 2, cym = Hh / 2, sc = Math.min(W, Hh) / 600, rep = 5200 * sc * sc;
+    for (let i = 0; i < nodes.length; i++) { const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) { const b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = Math.max(dx * dx + dy * dy, 25);
+        const d = Math.sqrt(d2), f = rep / d2; dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; } }
+    links.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; const L = (a.k === A && b.k === A ? 170 : 78) * sc + (a.k === P || b.k === P ? 50 * sc : 0);
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - L) * .018; dx /= d; dy /= d; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; });
+    const tt = (performance.now() - t0) / 1000;
+    nodes.forEach((n, i) => { const g = n.k === A ? .006 : .003; n.vx += (cxm - n.x) * g; n.vy += (cym - n.y) * g * 1.4;
+      n.vx += Math.sin(tt * .5 + i) * .02 * alpha; n.vy += Math.cos(tt * .4 + i * 1.7) * .02 * alpha;
+      if (i === drag) { n.vx = n.vy = 0; return; }
+      n.vx *= .82; n.vy *= .82; n.x += Math.max(-12, Math.min(12, n.vx)); n.y += Math.max(-12, Math.min(12, n.vy));
+      const r = R(n) + 4; n.x = Math.max(r + 30, Math.min(W - r - 30, n.x)); n.y = Math.max(r + 30, Math.min(Hh - r - 34, n.y)); });
+  };
+  const col = n => n.k === A ? '#ff7a1a' : n.k === P ? '#e6edf3' : '#5cc8ff';
+  const draw = () => {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, Hh);
+    const act = hover >= 0 ? hover : drag, on = act >= 0 ? nodes[act].nb : null;
+    links.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; const hi = act >= 0 && (i === act || j === act);
+      cx.strokeStyle = hi ? 'rgba(255,170,90,.9)' : act >= 0 ? 'rgba(92,200,255,.06)' : 'rgba(92,200,255,.18)'; cx.lineWidth = hi ? 1.6 : 1;
+      cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); });
+    nodes.forEach((n, i) => { const dim = act >= 0 && i !== act && !on.has(i), r = R(n);
+      cx.globalAlpha = dim ? .18 : 1;
+      if (n.k === A || i === act) { cx.fillStyle = n.k === A ? 'rgba(255,122,26,.16)' : 'rgba(92,200,255,.15)'; cx.beginPath(); cx.arc(n.x, n.y, r * 2.4, 0, 7); cx.fill(); }
+      cx.beginPath(); cx.arc(n.x, n.y, r, 0, 7);
+      if (n.k === P) { cx.fillStyle = '#0a1120'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = col(n); cx.stroke(); } else { cx.fillStyle = col(n); cx.fill(); }
+      const big = n.k !== H || i === act || (on && on.has(i));
+      cx.font = `${n.k === A ? 600 : 400} ${n.k === A ? 14 : big ? 12.5 : 11}px ${getComputedStyle(document.body).fontFamily}`;
+      cx.fillStyle = n.k === A ? '#ffd2ad' : n.k === P ? '#e6edf3' : big ? '#cfe9ff' : 'rgba(199,210,224,.6)';
+      cx.textAlign = 'center'; cx.fillText(n.t, n.x, n.y + r + 14); cx.globalAlpha = 1; });
+  };
+  const loop = () => { if (visible) { step(); draw(); } requestAnimationFrame(loop); };
+  let listo = false;
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) { size(); if (!listo && W > 0) { listo = true; seed(); for (let k = 0; k < 400; k++) step(); } } })).observe(box);
+  requestAnimationFrame(loop);
+  const pick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 1e9;
+    nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < Math.max(16, R(n) + 8) && d < bd) { bd = d; best = i; } }); return { best, x, y }; };
+  const info = i => { if (i < 0) { tip.textContent = 'Pasa el mouse o toca un nodo · arrástralo'; return; } const n = nodes[i];
+    tip.textContent = n.t + ' — ' + [...n.nb].map(j => nodes[j].t).join(' · ') + (n.href ? '  (clic para ver)' : ''); };
+  let moved = false, downAt = null;
+  cv.addEventListener('pointermove', e => { const { best, x, y } = pick(e);
+    if (drag >= 0) { const n = nodes[drag]; if (Math.hypot(x - downAt.x, y - downAt.y) > 4) moved = true; n.x = x; n.y = y; alpha = Math.max(alpha, .5); return; }
+    if (best !== hover) { hover = best; info(best); cv.style.cursor = best >= 0 ? (nodes[best].href ? 'pointer' : 'grab') : 'grab'; } });
+  cv.addEventListener('pointerdown', e => { const { best, x, y } = pick(e); moved = false; downAt = { x, y }; if (best >= 0) { drag = best; hover = best; info(best); cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); } });
+  const up = e => { if (drag >= 0 && !moved && nodes[drag].href && e.type === 'pointerup') location.hash = nodes[drag].href;
+    drag = -1; cv.classList.remove('drag'); if (e.pointerType !== 'mouse') { hover = -1; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', () => { if (drag < 0) { hover = -1; info(-1); } });
+})();
+
 /* ---------- Páginas: cada opción del menú muestra solo su sección ---------- */
 (() => {
   const pages = [...document.querySelectorAll('.page')], links = [...document.querySelectorAll('nav ul a')];
