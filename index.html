@@ -268,6 +268,69 @@
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
+
+  /* PÁGINAS */
+  .js .page{display:none}
+  .js .page.on{display:block}
+  nav ul a.act{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:4px}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;width:42px;height:38px;font-size:1.2rem;cursor:pointer}
+  /* PORTADA */
+  .portada{padding:0;height:calc(100vh - 65px);min-height:620px;max-height:1000px;overflow:hidden;background:#1c2738}
+  .js .portada.on{display:block}
+  .p-kuka{position:absolute;left:0;top:0;width:66%;height:100%;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent 100%);mask-image:linear-gradient(to right,#000 78%,transparent 100%)}
+  .p-kuka img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+  .p-kuka::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.72) 40%,rgba(11,18,32,0) 72%)}
+  .p-txt{position:absolute;left:clamp(24px,5vw,80px);top:50%;transform:translateY(-50%);z-index:2;max-width:520px}
+  .p-logo{width:96px;margin-bottom:20px}
+  .p-txt .mono{color:var(--cyan);margin-bottom:12px}
+  .p-name{font-size:clamp(3rem,6.2vw,5.6rem);line-height:.93;font-weight:700;margin:0}
+  .p-name i{font-style:normal;color:var(--accent)}
+  .p-txt p{color:#c7d2e0;font-size:1.15rem;margin-top:20px;line-height:1.55}
+  .p-tiles{position:absolute;right:0;top:0;width:44%;height:100%;z-index:1}
+  .p-tile{position:absolute;right:0;width:100%;display:block;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);mask-composite:intersect;transition:filter .3s}
+  .p-tile img{width:100%;height:100%;display:block;transition:transform .6s}
+  .p-tile:hover img{transform:scale(1.04)}
+  .p-tile .tag{position:absolute;right:24px;bottom:22%;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(11,18,32,.82);border:1px solid #2c4466;color:var(--cyan);padding:5px 12px;border-radius:99px}
+  .t1{top:-4%;height:40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,#000 0,#000 75%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,#000 0,#000 75%,transparent 100%)}
+  .t1 img{object-fit:contain;padding:5% 6% 3% 28%}
+  .t2{top:27%;height:46%}.t2 img{object-fit:cover;object-position:50% 45%}
+  .t3{top:62%;height:40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 25%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 26%),linear-gradient(to bottom,transparent 0,#000 25%,#000 100%)}
+  .t3 img{object-fit:contain;padding:3% 3% 4% 30%}
+  @media (max-width:900px){
+    .portada{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+    .js .portada.on{display:flex}
+    .p-kuka{position:relative;width:100%;height:52vh;min-height:360px;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+    .p-kuka::after{background:linear-gradient(0deg,rgba(11,18,32,.95) 0%,rgba(11,18,32,.6) 45%,rgba(11,18,32,.1) 100%)}
+    .p-kuka img{object-position:65% 40%}
+    .p-txt{position:relative;left:auto;top:auto;transform:none;margin:-150px 22px 8px;max-width:none}
+    .p-logo{display:none}
+    .p-txt .mono{font-size:.68rem}
+    .p-name{font-size:3.1rem}
+    .p-txt p{font-size:1rem;margin-top:12px}
+    .p-txt .btns{margin-top:18px}
+    .p-tiles{position:relative;width:100%;height:auto;display:grid;grid-template-columns:1fr;gap:0}
+    .p-tile{position:relative;top:auto;height:240px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+    .t1 img,.t3 img{padding:4% 8%}
+    .p-tile .tag{bottom:22px}
+  }
+  /* ROBÓTICA */
+  .rob{display:grid;grid-template-columns:1.6fr .7fr;gap:18px;margin-top:8px}
+  .rob-v{margin:0;position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0e1829}
+  .rob-v video{width:100%;height:100%;display:block;object-fit:cover;max-height:560px}
+  .rob-real video{object-fit:contain;background:#000}
+  .rob-v figcaption{position:absolute;left:12px;top:12px;font-size:.68rem;background:rgba(11,18,32,.85);border:1px solid var(--border);border-radius:99px;padding:5px 11px;color:var(--cyan);pointer-events:none}
+  .rob-gal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+  .rob-gal button{padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:zoom-in;background:#0e1829;aspect-ratio:3/2}
+  .rob-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .rob-gal button:hover img{transform:scale(1.05)}
+  .rob-pts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .rob-pts div{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card)}
+  .rob-pts b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+  .rob-pts span{color:var(--muted);font-size:.92rem}
+  .rob-pts a{color:var(--accent)}
+  .maq-wrap{margin-bottom:28px}
+  .maq-wrap .hero-3d{height:440px}
+  @media (max-width:900px){.rob{grid-template-columns:1fr}.rob-gal{grid-template-columns:repeat(3,1fr)}.rob-pts{grid-template-columns:1fr 1fr}}
   @media (max-width:1000px){.grid,.planos{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;min-height:auto}
@@ -277,7 +340,14 @@
     .contact{grid-template-columns:1fr;padding:32px}
     nav ul{gap:16px}
   }
-  @media (max-width:560px){nav ul li:nth-child(n+3){display:none}.skills{grid-template-columns:1fr}}
+  @media (max-width:1100px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:64px;right:12px;flex-direction:column;gap:0;background:rgba(11,18,32,.97);border:1px solid var(--border);border-radius:12px;padding:8px;min-width:200px}
+    nav ul.abierto{display:flex}
+    nav ul a{display:block;padding:10px 14px;border-radius:8px}
+    nav ul a.act{box-shadow:none;background:rgba(255,122,26,.12)}
+  }
+  @media (max-width:560px){.skills{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,10 +355,12 @@
 <nav>
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Bryan Quino Ponce — inicio"><img src="img/logo.svg" alt="" width="54" height="53"><b>BRYAN QUINO<br>PONCE<span>.</span></b></a>
-    <ul>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <ul id="menu">
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#aplicados">Aplicados</a></li>
       <li><a href="#ensamble">Ensambles</a></li>
+      <li><a href="#robotica">Robótica</a></li>
       <li><a href="#analisis">Análisis</a></li>
       <li><a href="#impresion">Impresión 3D</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
@@ -297,28 +369,23 @@
   </div>
 </nav>
 
-<header id="inicio" class="wrap hero">
-  <div class="reveal">
-    <div class="mono">Ingeniería Mecatrónica · Lima, Perú</div>
-    <h1>Diseño piezas que <em>se pueden fabricar.</em></h1>
-    <p class="lead">Modelado 3D en Fusion 360 e Inventor, impresión 3D, planos técnicos y prototipos con ESP32.</p>
-    <div class="btns">
-      <a class="btn primary" href="#proyectos">Ver proyectos</a>
-      <a class="btn ghost" href="#contacto">Contáctame</a>
-    </div>
-    <div class="stats">
-      <div><b>Fusion 360 · Inventor</b><small>Diseño mecánico</small></div>
-      <div><b>Impresión 3D</b><small>Del CAD a la pieza</small></div>
-      <div><b>ESP32 · PLC</b><small>Electrónica y control</small></div>
-    </div>
+<section id="inicio" class="page portada">
+  <a class="p-kuka" href="#robotica" aria-label="Ver Robótica"><img src="img/portada/kuka.jpg" alt="Robot KUKA con cabezal de soldadura"></a>
+  <div class="p-txt">
+    <img src="img/logo.svg" alt="" class="p-logo">
+    <div class="mono">Portafolio · Ingeniería mecatrónica</div>
+    <h1 class="p-name">BRYAN<br>QUINO<br>PONCE<i>.</i></h1>
+    <p>Robótica · Diseño mecánico<br>Impresión 3D · Análisis de esfuerzos</p>
+    <div class="btns"><a class="btn primary" href="#proyectos">Ver proyectos</a><a class="btn ghost" href="#contacto">Contáctame</a></div>
   </div>
-  <div class="hero-3d reveal" id="hero3d">
-    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-    <div class="mono tag" id="heroTag">Crea aquí lo que tu mente pueda imaginar</div>
+  <div class="p-tiles">
+    <a class="p-tile t1" href="#ensamble"><img src="img/portada/biax.webp" alt="Ensamble del sistema biaxial"><span class="tag">Ensambles</span></a>
+    <a class="p-tile t2" href="#impresion"><img src="img/portada/ducto.jpg" alt="Ducto impreso en ABS"><span class="tag">Impresión 3D · ABS</span></a>
+    <a class="p-tile t3" href="#analisis"><img src="img/portada/fea.webp" alt="Análisis de esfuerzos"><span class="tag">Análisis MEF</span></a>
   </div>
-</header>
+</section>
 
-<section id="proyectos">
+<section id="proyectos" class="page">
   <div class="wrap">
     <div class="head reveal">
       <div class="mono">01 — Piezas</div>
@@ -329,7 +396,7 @@
   </div>
 </section>
 
-<section id="aplicados">
+<section id="aplicados" class="page">
   <div class="wrap">
     <div class="head reveal">
       <div class="mono">02 — Proyectos aplicados</div>
@@ -340,12 +407,12 @@
   </div>
 </section>
 
-<section id="ensamble">
+<section id="ensamble" class="page">
   <div class="wrap">
     <div class="head reveal">
       <div class="mono">03 — Ensambles</div>
       <h2>Ensambles en vista explosionada</h2>
-      <p>Tres subsistemas de la máquina de secado de barbotina. Elige uno, míralo separarse en sus piezas o mueve la barra para hacerlo tú.</p>
+      <p>Subsistemas de la máquina de secado de barbotina y el cabezal de soldadura del robot. Elige uno, míralo separarse en sus piezas o mueve la barra para hacerlo tú.</p>
     </div>
     <p id="ensDesc" class="reveal"></p>
     <div class="ens-wrap reveal">
@@ -363,10 +430,31 @@
   </div>
 </section>
 
-<section id="analisis">
+<section id="robotica" class="page">
   <div class="wrap">
     <div class="head reveal">
-      <div class="mono">04 — Análisis</div>
+      <div class="mono">04 — Robótica</div>
+      <h2>Celda robotizada de soldadura de baterías</h2>
+      <p>Celda con un brazo KUKA KR 4 R600 que suelda por puntos la cinta de níquel de un paquete de cinco celdas 18650. El cabezal (efector final) lleva una soldadora FNIRSI SWM-10 y un carro portapuntas con doble electrodo de cobre, guiado por varillas de 8 mm.</p>
+    </div>
+    <div class="rob reveal">
+      <figure class="rob-v"><video src="videos/robot-ciclo.mp4" poster="videos/robot-ciclo.jpg" muted loop autoplay playsinline preload="metadata"></video><figcaption class="mono">Simulación · ciclo de soldadura de 5 celdas</figcaption></figure>
+      <figure class="rob-v rob-real"><video src="videos/robot-real.mp4" poster="videos/robot-real.jpg" muted loop playsinline controls preload="none"></video><figcaption class="mono">Video · sistema real</figcaption></figure>
+    </div>
+    <div class="rob-gal reveal" id="robGal"></div>
+    <div class="rob-pts reveal">
+      <div><b>Robot</b><span>KUKA KR 4 R600, 6 ejes</span></div>
+      <div><b>Proceso</b><span>Soldadura por puntos con doble contacto</span></div>
+      <div><b>Pieza</b><span>Paquete de 5 celdas 18650 con cinta de níquel</span></div>
+      <div><b>Cabezal</b><span>23 componentes · <a href="#ensamble" data-ens="3">ver en 3D con explosión →</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="analisis" class="page">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="mono">05 — Análisis</div>
       <h2>Análisis de esfuerzos</h2>
     </div>
     <div class="fea reveal">
@@ -375,10 +463,10 @@
   </div>
 </section>
 
-<section id="impresion">
+<section id="impresion" class="page">
   <div class="wrap">
     <div class="head reveal">
-      <div class="mono">05 — Impresión 3D</div>
+      <div class="mono">06 — Impresión 3D</div>
       <h2>Experiencia en impresión 3D</h2>
       <p>Imprimo en una impresora de doble boquilla con cámara cerrada, lo que me permite trabajar con materiales técnicos como el ABS y hacer piezas de varios colores. Estos son algunos trabajos, grabados mientras se imprimían.</p>
     </div>
@@ -388,11 +476,17 @@
   </div>
 </section>
 
-<section id="habilidades">
+<section id="habilidades" class="page">
   <div class="wrap">
     <div class="head reveal">
-      <div class="mono">06 — Habilidades</div>
+      <div class="mono">07 — Habilidades</div>
       <h2>Lo que sé hacer</h2>
+    </div>
+    <div class="maq-wrap reveal">
+  <div class="hero-3d" id="hero3d">
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="mono tag" id="heroTag">Crea aquí lo que tu mente pueda imaginar</div>
+  </div>
     </div>
     <div class="skills">
       <div class="skill reveal"><div class="ico">📐</div><h4>Diseño CAD</h4><ul><li>Inventor · Fusion 360 · AutoCAD</li><li>Planos y vistas explosionadas</li><li>Análisis por elementos finitos</li></ul></div>
@@ -403,11 +497,11 @@
   </div>
 </section>
 
-<section id="contacto">
+<section id="contacto" class="page">
   <div class="wrap">
     <div class="contact reveal">
       <div>
-        <div class="mono">07 — Contacto</div>
+        <div class="mono">08 — Contacto</div>
         <h2>¿Trabajamos juntos?</h2>
         <p>Busco prácticas preprofesionales en diseño 3D, impresión 3D, diseño mecánico o automatización en Lima.</p>
       </div>
@@ -966,6 +1060,11 @@ const lbShow = () => { const m = lbSet[lbI]; lbImg.src = m.src + '.jpg'; lbImg.a
 let lbT = 0;
 const abrirLB = (set, i) => { lbSet = set; lbI = i; lbShow(); lb.classList.add('on'); lbT = performance.now(); document.body.style.overflow = 'hidden'; };
 document.getElementById('feaImg').onclick = () => abrirLB([{ src: 'planos/analisis-esfuerzos-secadora', titulo: 'Análisis de esfuerzos · Sujetadores de secadora (lámina AE-01)' }], 0);
+const ROBOT = ['Estación de soldadura con el robot KUKA', 'Cabezal de soldadura (efector final)', 'Doble contacto sobre la cinta de níquel', 'Paquete de cinco celdas 18650', 'Robot en posición HOME']
+  .map((t, i) => ({ src: `fotos/robot-0${i + 1}`, titulo: t }));
+const robGal = document.getElementById('robGal');
+ROBOT.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + m.titulo);
+  b.innerHTML = `<img src="${m.src}-m.jpg" alt="" loading="lazy">`; b.onclick = () => abrirLB(ROBOT, i); robGal.appendChild(b); });
 const cerrarLB = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
 lb.querySelector('.cerrar').onclick = cerrarLB;
 lb.onclick = e => { if (e.target === lb && performance.now() - lbT > 450) cerrarLB(); };
@@ -1031,6 +1130,8 @@ const ENSAMBLES = [
     desc: 'Eje lineal con husillo T8 de 450 mm movido por un motorreductor JGA25-370, guías de varilla lisa de 8 mm, perfiles V-slot 2020 y 2040 y final de carrera.' },
   { nombre: 'Boquilla secadora', archivo: 'modelos/boquilla.glb', fit: 1.9, img: 'modelos/mini-boquilla.jpg', n: 17,
     desc: 'Boquilla de giro con ventilador, resistencia calefactora con su placa y borde, rodamiento y soportes del ventilador.' },
+  { nombre: 'Cabezal de soldadura', archivo: 'modelos/gripper-soldadura.glb', fit: 1.6, img: 'modelos/mini-gripper.jpg', n: 23,
+    desc: 'Efector final para el robot KUKA: soldadora de puntos FNIRSI SWM-10, carro portapuntas con doble electrodo de cobre, varillas guía de 8 mm con collarines T8 y brida de montaje.' },
 ];
 const ensV = new Viewer(document.getElementById('ens3d'), { speed: .6, fit: 1.55 });
 const btn = document.getElementById('btnExp'), sl = document.getElementById('slExp'), au = document.getElementById('autoExp');
@@ -1058,6 +1159,7 @@ ENSAMBLES.forEach((e, i) => {
   b.onclick = () => mostrarEnsamble(i); tabs.appendChild(b);
 });
 au.checked = !reduced;
+document.querySelectorAll('[data-ens]').forEach(a => a.addEventListener('click', () => setTimeout(() => mostrarEnsamble(+a.dataset.ens), 60)));
 btn.onclick = () => { if (!actual) return; actual.st.auto = false; au.checked = false; actual.st.target = actual.st.target ? 0 : 1; };
 sl.oninput = () => { if (!actual) return; actual.st.auto = false; au.checked = false; actual.st.target = actual.st.e = sl.value / 100; actual.st.ready = false; };
 au.onchange = () => { if (actual) { actual.st.auto = au.checked; actual.st.timer = 0; } };
@@ -1176,5 +1278,26 @@ let t = 0;
   <button class="nav next" type="button" aria-label="Siguiente">›</button>
   <div class="cap"></div>
 </div>
+<script>
+/* ---------- Páginas: cada opción del menú muestra solo su sección ---------- */
+(() => {
+  const pages = [...document.querySelectorAll('.page')], links = [...document.querySelectorAll('nav ul a')];
+  const menu = document.getElementById('menu'), mb = document.querySelector('.menu-btn');
+  mb.onclick = () => { const o = menu.classList.toggle('abierto'); mb.setAttribute('aria-expanded', o); };
+  const ir = () => {
+    let id = (location.hash || '#inicio').slice(1);
+    if (!pages.some(p => p.id === id)) id = 'inicio';
+    pages.forEach(p => p.classList.toggle('on', p.id === id));
+    links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + id));
+    menu.classList.remove('abierto'); mb.setAttribute('aria-expanded', false);
+    document.querySelectorAll('video').forEach(v => { if (!v.closest('.page.on')) v.pause(); });
+    const auto = document.querySelector('.page.on video[autoplay]'); auto?.play?.().catch(() => {});
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.title = id === 'inicio' ? 'Bryan Quino Ponce — Portafolio' : (document.querySelector('#' + id + ' h2')?.textContent || '') + ' · Bryan Quino Ponce';
+    window.observarReveal?.();
+  };
+  addEventListener('hashchange', ir); ir();
+})();
+</script>
 </body>
 </html>
