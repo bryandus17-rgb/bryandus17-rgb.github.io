@@ -315,7 +315,7 @@
   }
 
   /* GRAFO DE HABILIDADES */
-  .grafo{position:relative;height:600px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(92,200,255,.07),transparent 70%),#0a1120}
+  .grafo{position:relative;height:560px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(60,120,255,.13),transparent 62%),radial-gradient(circle at 80% 85%,rgba(255,122,26,.06),transparent 45%),#060b16}
   .grafo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
   .grafo canvas.drag{cursor:grabbing}
   .g-ley{position:absolute;left:14px;bottom:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:.66rem;color:var(--muted);pointer-events:none}
@@ -323,7 +323,7 @@
   .g-a{background:var(--accent)}.g-h{background:var(--cyan)}.g-p{border:2px solid #e6edf3}
   .g-tip{position:absolute;right:14px;top:12px;font-size:.66rem;color:var(--muted);pointer-events:none;text-align:right;max-width:60%}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  @media (max-width:900px){.grafo{height:520px}}
+  @media (max-width:900px){.grafo{height:520px}} @media (max-width:600px){.grafo{height:480px}.g-tip{display:none}.g-ley{gap:10px;font-size:.6rem}}
   /* ROBÓTICA */
   .rob{display:grid;grid-template-columns:1.6fr .7fr;gap:18px;margin-top:8px}
   .rob-v{margin:0;position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0e1829}
@@ -498,12 +498,12 @@
       <div class="g-ley mono"><span><i class="g-a"></i>Áreas</span><span><i class="g-h"></i>Herramientas</span><span><i class="g-p"></i>Proyectos · clic para ver</span></div>
       <div class="g-tip mono" id="gTip">Pasa el mouse o toca un nodo · arrástralo</div>
     </div>
-    <ul class="sr-only">
-      <li>Diseño CAD: Inventor, Fusion 360, AutoCAD, planos, vistas explosionadas, análisis por elementos finitos</li>
-      <li>Impresión 3D: PLA+, PETG, ABS, TPU, multicolor, insertos roscados, armado y mantenimiento de impresoras</li>
-      <li>Electrónica: equipos de potencia, soldadura de PCB, Proteus, medición eléctrica</li>
-      <li>Automatización y robótica: ESP32, Python, motores paso a paso y DC, PLC, neumática, SCADA, robot KUKA</li>
-    </ul>
+    <div class="skills" style="margin-top:28px">
+      <div class="skill reveal"><div class="ico">📐</div><h4>Diseño CAD</h4><ul><li>Inventor · Fusion 360 · AutoCAD</li><li>Planos y vistas explosionadas</li><li>Análisis por elementos finitos</li></ul></div>
+      <div class="skill reveal"><div class="ico">🖨️</div><h4>Impresión 3D</h4><ul><li>PLA+, PETG, ABS y TPU</li><li>Multicolor con doble boquilla</li><li>Insertos roscados en piezas</li><li>Armado y mantenimiento de impresoras</li></ul></div>
+      <div class="skill reveal"><div class="ico">⚡</div><h4>Electrónica</h4><ul><li>Equipos de potencia (UPS, inversores)</li><li>Soldadura de PCB</li><li>Proteus y medición eléctrica</li></ul></div>
+      <div class="skill reveal"><div class="ico">🤖</div><h4>Automatización</h4><ul><li>ESP32 (C++) · Python</li><li>Motores paso a paso y DC</li><li>PLC, neumática y SCADA</li></ul></div>
+    </div>
 
   </div>
 </section>
@@ -1393,36 +1393,77 @@ let t = 0;
       n.vx += Math.sin(tt * .5 + i) * .02 * alpha; n.vy += Math.cos(tt * .4 + i * 1.7) * .02 * alpha;
       if (i === drag) { n.vx = n.vy = 0; return; }
       n.vx *= .82; n.vy *= .82; n.x += Math.max(-12, Math.min(12, n.vx)); n.y += Math.max(-12, Math.min(12, n.vy));
-      const r = R(n) + 4; n.x = Math.max(r + 30, Math.min(W - r - 30, n.x)); n.y = Math.max(r + 30, Math.min(Hh - r - 34, n.y)); });
+      const r = R(n) + 4; n.x = Math.max(r + 30, Math.min(W - r - 30, n.x)); n.y = Math.max(r + 34, Math.min(Hh - r - (W < 600 ? 84 : 34), n.y)); });
   };
-  const col = n => n.k === A ? '#ff7a1a' : n.k === P ? '#e6edf3' : '#5cc8ff';
+  const col = n => n.k === A ? [255, 122, 26] : n.k === P ? [230, 237, 243] : [92, 200, 255];
+  // profundidad: cada nodo vive en un espacio 3D que gira lentamente
+  nodes.forEach(n => { n.z = (n.k === A ? (Math.random() - .5) * .25 : (Math.random() - .5) * 1.1); n.fl = 0; n.px = 0; n.py = 0; n.s = 1; });
+  const dust = Array.from({ length: 140 }, () => ({ x: Math.random() - .5, y: Math.random() - .5, z: Math.random() - .5, r: Math.random() * 1.3 + .3, p: Math.random() * 7 }));
+  const pulses = []; let th = 0, ph = 0, spin = 1, lastSpawn = 0;
+  const fire = (from, depth) => { const ls = links.map((l, k) => [l, k]).filter(([l]) => l[0] === from || l[1] === from); if (!ls.length) return;
+    const [l] = ls[Math.random() * ls.length | 0]; pulses.push({ a: from, b: l[0] === from ? l[1] : l[0], t: 0, v: .012 + Math.random() * .014, d: depth }); };
+  const proj = (x, y, z, cxm, cym, D) => { const ct = Math.cos(th), st = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph);
+    let X = x * ct + z * st, Z = -x * st + z * ct; const Y = y * cp - Z * sp; Z = y * sp + Z * cp; const s = 1 / (1 - Z / D); return [cxm + X * s, cym + Y * s, s, Z]; };
   const draw = () => {
+    const now = performance.now(), tt = (now - t0) / 1000, act = hover >= 0 ? hover : drag, on = act >= 0 ? nodes[act].nb : null;
+    spin += ((act >= 0 ? 0 : 1) - spin) * .05; th += .0016 * spin; ph = .16 * Math.sin(tt * .13);
+    const cxm = W / 2, cym = Hh / 2, M = Math.min(W, Hh), D = M * 2.2;
+    const mob = W < 600, zf = mob ? .28 : .55;
+    nodes.forEach(n => { const p = proj(n.x - cxm, n.y - cym, n.z * M * zf, cxm, cym, D); n.px = Math.max(14, Math.min(W - 14, p[0])); n.py = Math.max(22, Math.min(Hh - (mob ? 70 : 40), p[1])); n.s = p[2]; n.dz = p[3]; n.fl *= .93; });
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, Hh);
-    const act = hover >= 0 ? hover : drag, on = act >= 0 ? nodes[act].nb : null;
-    links.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; const hi = act >= 0 && (i === act || j === act);
-      cx.strokeStyle = hi ? 'rgba(255,170,90,.9)' : act >= 0 ? 'rgba(92,200,255,.06)' : 'rgba(92,200,255,.18)'; cx.lineWidth = hi ? 1.6 : 1;
-      cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); });
-    nodes.forEach((n, i) => { const dim = act >= 0 && i !== act && !on.has(i), r = R(n);
-      cx.globalAlpha = dim ? .18 : 1;
-      if (n.k === A || i === act) { cx.fillStyle = n.k === A ? 'rgba(255,122,26,.16)' : 'rgba(92,200,255,.15)'; cx.beginPath(); cx.arc(n.x, n.y, r * 2.4, 0, 7); cx.fill(); }
-      cx.beginPath(); cx.arc(n.x, n.y, r, 0, 7);
-      if (n.k === P) { cx.fillStyle = '#0a1120'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = col(n); cx.stroke(); } else { cx.fillStyle = col(n); cx.fill(); }
+    // polvo estelar con paralaje
+    dust.forEach(d => { const p = proj(d.x * W * 1.3, d.y * Hh * 1.3, d.z * M, cxm, cym, D); const a = (.25 + .2 * Math.sin(tt * 1.3 + d.p)) * Math.min(1, p[2]);
+      cx.fillStyle = `rgba(150,200,255,${a})`; cx.fillRect(p[0], p[1], d.r * p[2], d.r * p[2]); });
+    // pulsos: la red "piensa"
+    if (now - lastSpawn > 110 && pulses.length < 46) { lastSpawn = now; fire(act >= 0 && Math.random() < .7 ? act : Math.random() * nodes.length | 0, 0); }
+    cx.globalCompositeOperation = 'lighter';
+    // sinapsis
+    links.forEach(([i, j]) => { const a = nodes[i], b = nodes[j], hi = act >= 0 && (i === act || j === act);
+      const dep = Math.min(1, (a.s + b.s) / 2 - .35), al = hi ? .85 : act >= 0 ? .05 : .2 * dep;
+      const g = cx.createLinearGradient(a.px, a.py, b.px, b.py), ca = col(a), cb = col(b);
+      g.addColorStop(0, `rgba(${ca},${al})`); g.addColorStop(1, `rgba(${cb},${al})`);
+      cx.strokeStyle = g; cx.lineWidth = (hi ? 1.7 : 1) * Math.min(1.3, (a.s + b.s) / 2); cx.beginPath(); cx.moveTo(a.px, a.py);
+      const mx = (a.px + b.px) / 2 + (a.py - b.py) * .08, my = (a.py + b.py) / 2 + (b.px - a.px) * .08; cx.quadraticCurveTo(mx, my, b.px, b.py); cx.stroke(); });
+    for (let k = pulses.length - 1; k >= 0; k--) { const p = pulses[k], a = nodes[p.a], b = nodes[p.b]; p.t += p.v;
+      if (p.t >= 1) { b.fl = 1; pulses.splice(k, 1); if (p.d < 3 && Math.random() < .55) fire(p.b, p.d + 1); continue; }
+      const mx = (a.px + b.px) / 2 + (a.py - b.py) * .08, my = (a.py + b.py) / 2 + (b.px - a.px) * .08;
+      const at = t => { const u = 1 - t; return [u * u * a.px + 2 * u * t * mx + t * t * b.px, u * u * a.py + 2 * u * t * my + t * t * b.py]; };
+      const dimmed = act >= 0 && p.a !== act && p.b !== act && !(on.has(p.a) && on.has(p.b));
+      const c = col(a), sc2 = (a.s + b.s) / 2;
+      for (let q = 0; q < 7; q++) { const tq = p.t - q * .025; if (tq < 0) break; const [x, y] = at(tq);
+        cx.fillStyle = `rgba(${c},${(dimmed ? .15 : .9) * (1 - q / 7)})`; cx.beginPath(); cx.arc(x, y, (2.4 - q * .25) * sc2, 0, 7); cx.fill(); }
+      const [x, y] = at(p.t), gr = cx.createRadialGradient(x, y, 0, x, y, 10 * sc2); gr.addColorStop(0, `rgba(${c},${dimmed ? .1 : .5})`); gr.addColorStop(1, `rgba(${c},0)`);
+      cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y, 10 * sc2, 0, 7); cx.fill(); }
+    // neuronas (de atrás hacia adelante)
+    const ord = nodes.map((n, i) => i).sort((i, j) => nodes[i].dz - nodes[j].dz);
+    ord.forEach(i => { const n = nodes[i], c = col(n), dim = act >= 0 && i !== act && !on.has(i), s = n.s, r = R(n) * s, dep = Math.max(.35, Math.min(1, s - .1));
+      const al = (dim ? .16 : 1) * dep, halo = r * (n.k === A ? 3.4 : 2.6) * (1 + n.fl * .9) * (1 + .08 * Math.sin(tt * 2 + i));
+      const g = cx.createRadialGradient(n.px, n.py, 0, n.px, n.py, halo); g.addColorStop(0, `rgba(${c},${(.38 + n.fl * .5) * al})`); g.addColorStop(1, `rgba(${c},0)`);
+      cx.fillStyle = g; cx.beginPath(); cx.arc(n.px, n.py, halo, 0, 7); cx.fill(); });
+    cx.globalCompositeOperation = 'source-over';
+    const ff = getComputedStyle(document.body).fontFamily;
+    ord.forEach(i => { const n = nodes[i], c = col(n), dim = act >= 0 && i !== act && !on.has(i), s = n.s, r = R(n) * s, dep = Math.max(.35, Math.min(1, s - .1));
+      cx.globalAlpha = (dim ? .16 : 1) * dep;
+      cx.beginPath(); cx.arc(n.px, n.py, r, 0, 7);
+      if (n.k === P) { cx.fillStyle = '#060b16'; cx.fill(); cx.lineWidth = 2 * s; cx.strokeStyle = `rgb(${c})`; cx.stroke(); }
+      else { const g = cx.createRadialGradient(n.px - r * .35, n.py - r * .35, 0, n.px, n.py, r); g.addColorStop(0, '#fff'); g.addColorStop(.35, `rgb(${c})`); g.addColorStop(1, `rgba(${c.map(v => v * .55 | 0)},1)`); cx.fillStyle = g; cx.fill(); }
       const big = n.k !== H || i === act || (on && on.has(i));
-      cx.font = `${n.k === A ? 600 : 400} ${n.k === A ? 14 : big ? 12.5 : 11}px ${getComputedStyle(document.body).fontFamily}`;
-      cx.fillStyle = n.k === A ? '#ffd2ad' : n.k === P ? '#e6edf3' : big ? '#cfe9ff' : 'rgba(199,210,224,.6)';
-      cx.textAlign = 'center'; cx.fillText(n.t, n.x, n.y + r + 14); cx.globalAlpha = 1; });
+      if (mob && n.k === H && !(act >= 0 && big)) { cx.globalAlpha = 1; return; }
+      cx.font = `${n.k === A ? 600 : 400} ${((n.k === A ? 14 : big ? 12.5 : 11) * (mob ? .86 : 1) * Math.min(1.12, Math.max(.85, s))).toFixed(1)}px ${ff}`;
+      cx.fillStyle = n.k === A ? '#ffd2ad' : n.k === P ? '#e6edf3' : big ? '#cfe9ff' : 'rgba(199,210,224,.62)';
+      const tw = cx.measureText(n.t).width / 2 + 4; cx.textAlign = 'center'; cx.fillText(n.t, Math.max(tw, Math.min(W - tw, n.px)), n.py + r + 13); cx.globalAlpha = 1; });
   };
   const loop = () => { if (visible) { step(); draw(); } requestAnimationFrame(loop); };
   let listo = false;
   new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) { size(); if (!listo && W > 0) { listo = true; seed(); for (let k = 0; k < 400; k++) step(); } } })).observe(box);
   requestAnimationFrame(loop);
   const pick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 1e9;
-    nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < Math.max(16, R(n) + 8) && d < bd) { bd = d; best = i; } }); return { best, x, y }; };
+    nodes.forEach((n, i) => { const d = Math.hypot(n.px - x, n.py - y); if (d < Math.max(16, R(n) * n.s + 8) && d < bd) { bd = d; best = i; } }); return { best, x, y }; };
   const info = i => { if (i < 0) { tip.textContent = 'Pasa el mouse o toca un nodo · arrástralo'; return; } const n = nodes[i];
     tip.textContent = n.t + ' — ' + [...n.nb].map(j => nodes[j].t).join(' · ') + (n.href ? '  (clic para ver)' : ''); };
   let moved = false, downAt = null;
   cv.addEventListener('pointermove', e => { const { best, x, y } = pick(e);
-    if (drag >= 0) { const n = nodes[drag]; if (Math.hypot(x - downAt.x, y - downAt.y) > 4) moved = true; n.x = x; n.y = y; alpha = Math.max(alpha, .5); return; }
+    if (drag >= 0) { const n = nodes[drag]; if (Math.hypot(x - downAt.x, y - downAt.y) > 4) moved = true; n.x += (x - n.px) / n.s; n.y += (y - n.py) / n.s; alpha = Math.max(alpha, .5); return; }
     if (best !== hover) { hover = best; info(best); cv.style.cursor = best >= 0 ? (nodes[best].href ? 'pointer' : 'grab') : 'grab'; } });
   cv.addEventListener('pointerdown', e => { const { best, x, y } = pick(e); moved = false; downAt = { x, y }; if (best >= 0) { drag = best; hover = best; info(best); cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); } });
   const up = e => { if (drag >= 0 && !moved && nodes[drag].href && e.type === 'pointerup') location.hash = nodes[drag].href;
